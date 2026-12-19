@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base theme customizations and scroll behavior */
+html {
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Acid-Pop Text Selection Color */
+::selection {
+  background-color: #d4ff00;
+  color: #09090b;
+}
+
+.dark ::selection {
+  background-color: #d4ff00;
+  color: #09090b;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle Gen-Z Dot Matrix Backdrop */
+.bg-genz-grid {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.11) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-genz-grid {
+  background-image: radial-gradient(rgba(212, 255, 0, 0.12) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Neo-Pop Hard Offset Shadows */
+.pop-card {
+  border: 2px solid #09090b;
+  box-shadow: 5px 5px 0px 0px #09090b;
+}
+
+.dark .pop-card {
+  border: 2px solid #3f3f46;
+  box-shadow: 5px 5px 0px 0px #d4ff00;
+}
+
+.pop-card-sm {
+  border: 2px solid #09090b;
+  box-shadow: 3px 3px 0px 0px #09090b;
+}
+
+.dark .pop-card-sm {
+  border: 2px solid #3f3f46;
+  box-shadow: 3px 3px 0px 0px #d4ff00;
+}
+
+.pop-btn {
+  border: 2px solid #09090b;
+  box-shadow: 3px 3px 0px 0px #09090b;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.pop-btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px 0px #09090b;
+}
+
+.pop-btn:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0px 0px #09090b;
+}
+
+.dark .pop-btn {
+  border: 2px solid #27272a;
+  box-shadow: 3px 3px 0px 0px #d4ff00;
+}
+
+.dark .pop-btn:hover:not(:disabled) {
+  box-shadow: 4.5px 4.5px 0px 0px #d4ff00;
+}
+
+.dark .pop-btn:active:not(:disabled) {
+  box-shadow: 1.5px 1.5px 0px 0px #d4ff00;
+}
+
+/* Animations & Custom utility classes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(220px);
+    opacity: 1;
+  }
+}
+
+.animate-scan {
+  animation: scan 3.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Navbar Logo Interactive animations */
+@keyframes logo-brackets {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes logo-center {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate(-0.5px, -0.5px);
+  }
+}
+
+@keyframes logo-scanner-line {
+  0% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(88px);
+    opacity: 0;
+  }
+}
+
+@keyframes logo-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+.logo-brackets-group {
+  transform-origin: 50px 50px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .logo-brackets-group {
+  animation: logo-brackets 2s ease-in-out infinite;
+}
+
+.logo-center-group {
+  transform-origin: 50px 50px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .logo-center-group {
+  animation: logo-center 2s ease-in-out infinite;
+}
+
+.logo-dot-tl {
+  transform-origin: 28px 28px;
+}
+.group:hover .logo-dot-tl {
+  animation: logo-dot 1.2s ease-in-out infinite;
+}
+
+.logo-dot-tr {
+  transform-origin: 72px 28px;
+}
+.group:hover .logo-dot-tr {
+  animation: logo-dot 1.2s ease-in-out infinite 0.3s;
+}
+
+.logo-dot-bl {
+  transform-origin: 28px 72px;
+}
+.group:hover .logo-dot-bl {
+  animation: logo-dot 1.2s ease-in-out infinite 0.6s;
+}
+
+.logo-scanner-line {
+  opacity: 0;
+}
+.group:hover .logo-scanner-line {
+  animation: logo-scanner-line 2.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-scan,
+  .group:hover .logo-brackets-group,
+  .group:hover .logo-center-group,
+  .group:hover .logo-scanner-line {
+    animation: none;
+  }
+}

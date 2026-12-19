@@ -1,0 +1,8 @@
+{
+  "name": "Remix Exact-Pay",
+  "description": "Imported from GitHub: rdhrdhrdh899-creator/Exact-Pay",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
